@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/Samu-Amy/Shokora/internal/api/ratelimiter"
 	"github.com/Samu-Amy/Shokora/internal/config"
 	"github.com/Samu-Amy/Shokora/internal/env"
 	"golang.org/x/oauth2"
@@ -77,10 +76,10 @@ func NewTestConfig() config.Config {
 			},
 			VerficationTokensSecret: env.GetString("VERIFICATION_TOKENS_SECRET", "076477e061001e898408230972c4ec67b806b38449860c8304e04e0ef33b60be"),
 		},
-		RateLimiter: ratelimiter.RateLimiterConfig{
-			RequestsPerTimeFrame: env.GetInt("RATE_LIMITER_REQUESTS_COUNT", 20), // TODO: fix (cambia)
-			TimeFrame:            5 * time.Second,
-			Enabled:              env.GetBool("RATE_LIMITER_ENABLED", true), // TODO: sistema rate limiter e riattivalo
-		},
+		// RateLimiter: ratelimiter.RateLimiterConfig{
+		// 	RequestsPerTimeFrame: env.GetInt("RATE_LIMITER_REQUESTS_COUNT", 20), // TODO: fix (cambia)
+		// 	TimeFrame:            5 * time.Second,
+		// 	Enabled:              env.GetBool("RATE_LIMITER_ENABLED", true), // TODO: sistema rate limiter e riattivalo
+		// },
 	}
 }

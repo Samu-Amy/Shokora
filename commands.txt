@@ -1,14 +1,14 @@
 Run backend:
-- cd /backend/
+- cd ./backend/
   - "go run cmd/app/main.go" // IMPORTANTE (se si fa il cd in app e poi "run go ." (o "run go main.go"), non riesce a leggere il file .env (cambia la working directory))
 
 Run database seeding:
-- cd /backend/
+- cd ./backend/
   - "go run cmd/migrate/main.go"
 
 
 Run frontend:
-- cd /frontend/
+- cd ./frontend/
   - "npm run dev"
   - !non più utilizzabile (serve proxy) "npm run build" -> "npx serve build" (nginx-like)
 

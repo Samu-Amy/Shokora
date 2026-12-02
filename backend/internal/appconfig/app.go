@@ -137,9 +137,9 @@ func GetAuthServiceConfig(configs config.Config) config.AuthServiceConfig {
 	}
 }
 
-func GetFixedWindowLimiterFromConfig(configs config.Config) *ratelimiter.FixedWindowLimiter {
-	return ratelimiter.NewFixedWindowLimiter(
-		configs.RateLimiter.RequestsPerTimeFrame,
-		configs.RateLimiter.TimeFrame,
-	)
-}
+// func GetFixedWindowLimiterFromConfig(configs config.Config) *ratelimiter.FixedWindowLimiter {
+// 	return ratelimiter.NewFixedWindowLimiter(
+// 		configs.RateLimiter.RequestsPerTimeFrame,
+// 		configs.RateLimiter.TimeFrame,
+// 	)
+// }
