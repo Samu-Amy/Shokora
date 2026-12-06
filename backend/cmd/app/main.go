@@ -60,7 +60,7 @@ func main() {
 	service := service.NewService(txManager, store, mailer, logger, jwtAuthenticator, tokenAuthenricator, authServiceConfig)
 
 	// - Rate Limiter -
-	rateLimiter := appconfig.GetFixedWindowLimiterFromConfig(config)
+	// rateLimiter := appconfig.GetFixedWindowLimiterFromConfig(config)
 
 	// - Metrics -
 
@@ -83,7 +83,7 @@ func main() {
 		dataValidator,
 		service,
 		logger,
-		rateLimiter,
+		// rateLimiter,
 	)
 
 	err = app.Run()

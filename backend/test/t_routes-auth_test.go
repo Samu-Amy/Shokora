@@ -40,7 +40,7 @@ func TestRegisterUserRoute(t *testing.T) {
 			)
 
 			// Request
-			w := makeRequestWithPayload(t, testRouter, "POST", "/api/v1/auth/user", registerUserReq)
+			w := makeRequestWithPayload(t, testRouter, "POST", "/api/v1/auth/register", registerUserReq)
 
 			// Check the result
 			checkResponseCode(t, w, http.StatusCreated)
@@ -99,7 +99,7 @@ func TestRegisterUserRoute(t *testing.T) {
 			)
 
 			// Request
-			w := makeRequestWithPayload(t, testRouter, "POST", "/api/v1/auth/user", registerUserReq)
+			w := makeRequestWithPayload(t, testRouter, "POST", "/api/v1/auth/register", registerUserReq)
 
 			// Check the result
 			checkResponseCode(t, w, http.StatusBadRequest)
@@ -140,7 +140,7 @@ func TestRegisterUserRoute(t *testing.T) {
 			)
 
 			// Request
-			w := makeRequestWithPayload(t, testRouter, "POST", "/api/v1/auth/user", registerUserReq)
+			w := makeRequestWithPayload(t, testRouter, "POST", "/api/v1/auth/register", registerUserReq)
 
 			// Check the result
 			checkResponseCode(t, w, http.StatusBadRequest)
@@ -173,7 +173,7 @@ func TestLoginUserRoute(t *testing.T) {
 			)
 
 			// Request
-			w := makeRequestWithPayload(t, testRouter, "GET", "/api/v1/auth/user", loginUserReq)
+			w := makeRequestWithPayload(t, testRouter, "POST", "/api/v1/auth/login", loginUserReq)
 
 			// Check the result
 			checkResponseCode(t, w, http.StatusOK)
@@ -237,7 +237,7 @@ func TestLoginUserRoute(t *testing.T) {
 			)
 
 			// Request
-			w := makeRequestWithPayload(t, testRouter, "GET", "/api/v1/auth/user", loginUserReq)
+			w := makeRequestWithPayload(t, testRouter, "POST", "/api/v1/auth/login", loginUserReq)
 
 			// Check the result
 			checkResponseCode(t, w, http.StatusBadRequest)
@@ -276,7 +276,7 @@ func TestLoginUserRoute(t *testing.T) {
 			)
 
 			// Request
-			w := makeRequestWithPayload(t, testRouter, "GET", "/api/v1/auth/user", loginUserReq)
+			w := makeRequestWithPayload(t, testRouter, "POST", "/api/v1/auth/login", loginUserReq)
 
 			// Check the result
 			checkResponseCode(t, w, http.StatusBadRequest)

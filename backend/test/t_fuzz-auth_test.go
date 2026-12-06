@@ -26,7 +26,7 @@ func FuzzRegisterUserRoute(f *testing.F) { // go test .\test\ -run=^$ -fuzz=Fuzz
 		// Make request
 		req := makeRegisterUserReq(firstName, lastName, birthday, email, password, passwordConf)
 
-		w := makeRequestWithPayload(t, testRouter, "POST", "/api/v1/auth/user", req)
+		w := makeRequestWithPayload(t, testRouter, "POST", "/api/v1/auth/register", req)
 
 		// - Checks -
 
@@ -83,7 +83,7 @@ func FuzzLoginUserRoute(f *testing.F) { // go test .\test\ -run=^$ -fuzz=FuzzLog
 		// Make request
 		req := makeLoginUserReq(email, password)
 
-		w := makeRequestWithPayload(t, testRouter, "GET", "/api/v1/auth/user", req)
+		w := makeRequestWithPayload(t, testRouter, "POST", "/api/v1/auth/login", req)
 
 		if w.Code >= 500 {
 			t.Fatalf("Server error: %v", req)

@@ -66,7 +66,7 @@ func (store *PostgresUserStore) Create(ctx context.Context, transaction *sql.Tx,
 
 func (store *PostgresUserStore) GetById(ctx context.Context, userId int64) (*User, error) {
 	query := `
-		SELECT id, first_name, last_name, email, password, birthday, is_verified, is_active, user_role, permissions, created_at, updated_at
+		SELECT id, google_id, first_name, last_name, email, password, birthday, is_verified, is_active, user_role, permissions, created_at, updated_at
 		FROM users
 		WHERE id = $1
 	`
@@ -82,6 +82,7 @@ func (store *PostgresUserStore) GetById(ctx context.Context, userId int64) (*Use
 		userId,
 	).Scan(
 		&user.Id,
+		&user.GoogleId,
 		&user.FirstName,
 		&user.LastName,
 		&user.Email,
@@ -106,7 +107,7 @@ func (store *PostgresUserStore) GetById(ctx context.Context, userId int64) (*Use
 
 func (store *PostgresUserStore) GetByGoogleId(ctx context.Context, googleId string) (*User, error) {
 	query := `
-		SELECT id, first_name, last_name, email, password, birthday, is_verified, is_active, user_role, permissions, created_at, updated_at
+		SELECT id, google_id, first_name, last_name, email, password, birthday, is_verified, is_active, user_role, permissions, created_at, updated_at
 		FROM users
 		WHERE google_id = $1
 	`
@@ -122,6 +123,7 @@ func (store *PostgresUserStore) GetByGoogleId(ctx context.Context, googleId stri
 		googleId,
 	).Scan(
 		&user.Id,
+		&user.GoogleId,
 		&user.FirstName,
 		&user.LastName,
 		&user.Email,
@@ -196,7 +198,7 @@ func (store *PostgresUserStore) GetByEmail(ctx context.Context, email string) (*
 
 func (store *PostgresUserStore) GetByEmailForUpdate(ctx context.Context, transaction *sql.Tx, email string) (*User, error) {
 	query := `
-		SELECT id, first_name, last_name, email, password, birthday, is_verified, is_active, user_role, permissions, created_at, updated_at
+		SELECT id, google_id, first_name, last_name, email, password, birthday, is_verified, is_active, user_role, permissions, created_at, updated_at
 		FROM users
 		WHERE email = $1
 		FOR UPDATE
@@ -213,6 +215,7 @@ func (store *PostgresUserStore) GetByEmailForUpdate(ctx context.Context, transac
 		email,
 	).Scan(
 		&user.Id,
+		&user.GoogleId,
 		&user.FirstName,
 		&user.LastName,
 		&user.Email,

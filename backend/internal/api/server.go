@@ -9,7 +9,6 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/Samu-Amy/Shokora/internal/api/ratelimiter"
 	"github.com/Samu-Amy/Shokora/internal/config"
 	"github.com/Samu-Amy/Shokora/internal/service"
 	"github.com/go-chi/chi/v5"
@@ -24,7 +23,7 @@ type App struct {
 	dataValidator *validator.Validate
 	service       *service.Service
 	logger        *zap.SugaredLogger
-	rateLimiter   ratelimiter.RateLimiterI
+	// rateLimiter   ratelimiter.RateLimiterI
 }
 
 // - Functions/Methods -
@@ -33,14 +32,14 @@ func NewApp(
 	dataValidator *validator.Validate,
 	service *service.Service,
 	logger *zap.SugaredLogger,
-	rateLimiter ratelimiter.RateLimiterI,
+	// rateLimiter ratelimiter.RateLimiterI,
 ) *App {
 	app := &App{
 		config:        config,
 		dataValidator: dataValidator,
 		service:       service,
 		logger:        logger,
-		rateLimiter:   rateLimiter,
+		// rateLimiter:   rateLimiter,
 	}
 
 	app.router = app.InitRouter()

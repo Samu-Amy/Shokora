@@ -103,7 +103,7 @@ func TestMain(m *testing.M) {
 	testService = service.NewService(txManager, testStore, mailer, logger, testJwtAuthenticator, tokenAuthenricator, authServiceConfig)
 
 	// - Rate Limiter -
-	rateLimiter := appconfig.GetFixedWindowLimiterFromConfig(configs)
+	// rateLimiter := appconfig.GetFixedWindowLimiterFromConfig(configs)
 
 	// - App -
 	testApp := api.NewApp(
@@ -111,7 +111,7 @@ func TestMain(m *testing.M) {
 		dataValidator,
 		testService,
 		logger,
-		rateLimiter,
+		// rateLimiter,
 	)
 
 	// - Router -

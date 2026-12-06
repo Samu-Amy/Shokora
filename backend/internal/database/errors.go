@@ -53,14 +53,16 @@ const (
 
 // Check postgres error constraint
 func isPostgresErrorCode(err error, errorCode pq.ErrorCode) bool {
-	if pgErr, ok := err.(*pq.Error); ok {
+	var pgErr *pq.Error
+	if errors.As(err, &pgErr) {
 		return pgErr.Code == errorCode
 	}
 	return false
 }
 
 func isPostgresError(err error, errorCode pq.ErrorCode, constraint string) bool {
-	if pgErr, ok := err.(*pq.Error); ok {
+	var pgErr *pq.Error
+	if errors.As(err, &pgErr) {
 		return pgErr.Code == errorCode && pgErr.Constraint == constraint
 	}
 	return false

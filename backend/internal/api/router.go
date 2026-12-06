@@ -17,7 +17,7 @@ func (app *App) InitRouter() *chi.Mux {
 
 	// Generic middlewares
 	router.Use(middleware.RequestID)
-	router.Use(middleware.RealIP) // per questo bisogna configurare bene nginx
+	router.Use(middleware.RealIP) // TODO: per questo bisogna configurare bene nginx (con reverse proxy)
 	/* (tipo:
 		set_real_ip_from 127.0.0.1;
 		set_real_ip_from <IP_DEL_LOAD_BALANCER>;
@@ -52,7 +52,7 @@ func (app *App) InitRouter() *chi.Mux {
 		MaxAge:           300,
 	}))
 
-	router.Use(app.rateLimiterMiddleware)
+	// router.Use(app.rateLimiterMiddleware)
 	// router.Use(httprate.LimitByIP(100, 1*time.Minute)) // Rate Limiter (?) // TODO: Controlla implementazione (?)
 
 	//* - Routes - *
@@ -77,8 +77,8 @@ func (app *App) InitRouter() *chi.Mux {
 
 		r.Route("/auth", func(r chi.Router) {
 			// Auth
-			r.Post("/user", app.registerUserHandler)
-			r.Get("/user", app.loginUserHandler)
+			r.Post("/register", app.registerUserHandler)
+			r.Post("/login", app.loginUserHandler)
 
 			r.Get("/google", app.googleHandler)
 			r.Post("/google/callback", app.googleCallbackHandler)
@@ -94,8 +94,8 @@ func (app *App) InitRouter() *chi.Mux {
 			r.Post("/verify-email/{token}", app.verifyEmailWithMagicLinkHandler)
 
 			r.Post("/reset-password/send", app.sendPasswordResetHandler) // Request/Resend Password reset
-			r.Post("/reset-password/otp", app.verifyPasswordResetWithMagicLinkHandler)
-			r.Post("/reset-password/{token}", app.verifyPasswordResetWithOtpHandler)
+			r.Post("/reset-password/{token}", app.verifyPasswordResetWithMagicLinkHandler)
+			r.Post("/reset-password/otp", app.verifyPasswordResetWithOtpHandler)
 			r.Patch("/reset-password", app.resetPasswordHandler)
 
 			r.Post("/verify-2fa/send", app.resendTwoFactorAuthHandler) // Resend 2FA verification tokens
