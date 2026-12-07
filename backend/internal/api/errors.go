@@ -23,20 +23,20 @@ func (app *App) internalServerError(w http.ResponseWriter, r *http.Request, err 
 	writeJSONError(w, http.StatusInternalServerError, "the server encountered a problem")
 }
 
-func (app *App) rateLimitExceededError(w http.ResponseWriter, r *http.Request, retryAfter string) {
-	app.logger.Warnw("rate limit exceeded (too many requests) error", "method", r.Method, "path", r.URL.Path)
+// func (app *App) rateLimitExceededError(w http.ResponseWriter, r *http.Request, retryAfter string) {
+// 	app.logger.Warnw("rate limit exceeded (too many requests) error", "method", r.Method, "path", r.URL.Path)
 
-	w.Header().Set("Retry-After", retryAfter)
+// 	w.Header().Set("Retry-After", retryAfter)
 
-	writeJSONError(w, http.StatusTooManyRequests, "too many requests")
-}
+// 	writeJSONError(w, http.StatusTooManyRequests, "too many requests")
+// }
 
 func (app *App) requestTimeoutError(w http.ResponseWriter, r *http.Request, err error) {
 	if err != nil {
 		app.logger.Warnf("request timeout error", "method", r.Method, "path", r.URL.Path, "error", err.Error())
 	}
 
-	writeJSONError(w, http.StatusRequestTimeout, "failed to process request in time")
+	writeJSONError(w, http.StatusGatewayTimeout, "failed to process request in time")
 }
 
 func (app *App) conflictError(w http.ResponseWriter, r *http.Request, err error) {
@@ -115,16 +115,16 @@ func (app *App) forbiddenError(w http.ResponseWriter, r *http.Request, err error
 func (app *App) parseError(w http.ResponseWriter, r *http.Request, err error) {
 	switch {
 
+	// - Timeout -
+	case errors.Is(err, domerrors.ErrTimeout), errors.Is(err, context.DeadlineExceeded):
+		app.requestTimeoutError(w, r, err)
+
 	// - Internal -
 	case !domerrors.IsDomainErr(err):
 		app.internalServerError(w, r, err)
 
 	case errors.Is(err, domerrors.ErrMaxRetriesExceeded): // Better to handle this case by case
 		app.internalServerError(w, r, err)
-
-	// - Timeout -
-	case errors.Is(err, context.DeadlineExceeded):
-		app.requestTimeoutError(w, r, err)
 
 	// - Not Found -
 	case errors.Is(err, domerrors.ErrNotFound):

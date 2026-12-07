@@ -1,17 +1,20 @@
 package database
 
 import (
+	"context"
 	"database/sql"
 	"errors"
 
 	interrors "github.com/Samu-Amy/Shokora/internal/errors/int"
 	"github.com/lib/pq"
+	"github.com/lib/pq/pqerror"
 )
 
 // Error codes
 const (
-	UNIQUE_VIOLATION_ERROR = pq.ErrorCode("23505")
-	CHECK_VIOLATION_ERROR  = pq.ErrorCode("23514")
+	UNIQUE_VIOLATION_ERROR = pqerror.Code("23505")
+	CHECK_VIOLATION_ERROR  = pqerror.Code("23514")
+	QUERY_CANCELED_ERROR   = pqerror.Code("57014")
 )
 
 // TODO: aggiungi errori foreign key (tipo "user_settings_user_id_fkey")
@@ -74,6 +77,9 @@ func ParseDbError(err error) error {
 	// Generic
 	case errors.Is(err, sql.ErrNoRows):
 		return interrors.IErrNotFound
+
+	case errors.Is(err, context.DeadlineExceeded), isPostgresErrorCode(err, QUERY_CANCELED_ERROR):
+		return interrors.IErrTimeout
 
 	// Verification
 	case isPostgresError(err, UNIQUE_VIOLATION_ERROR, vtokensMagicLinkTokenUnique), isPostgresError(err, UNIQUE_VIOLATION_ERROR, refreshTokensTokenUnique):

@@ -3,6 +3,7 @@ package api
 import (
 	"expvar"
 	"net/http"
+	"time"
 
 	"github.com/Samu-Amy/Shokora/internal/store/user"
 	"github.com/go-chi/chi/v5"
@@ -54,6 +55,8 @@ func (app *App) InitRouter() *chi.Mux {
 
 	// router.Use(app.rateLimiterMiddleware)
 	// router.Use(httprate.LimitByIP(100, 1*time.Minute)) // Rate Limiter (?) // TODO: Controlla implementazione (?)
+
+	router.Use(middleware.Timeout(15 * time.Second)) // used automatically by the db driver and manually in some cases
 
 	//* - Routes - *
 

@@ -1,6 +1,7 @@
 package domerrors
 
 import (
+	"context"
 	"errors"
 
 	interrors "github.com/Samu-Amy/Shokora/internal/errors/int"
@@ -30,6 +31,9 @@ func ParseIntError(err error) error {
 
 	case errors.Is(err, interrors.IErrExpired):
 		return ErrInvalid
+
+	case errors.Is(err, interrors.IErrTimeout), errors.Is(err, context.DeadlineExceeded):
+		return ErrTimeout
 
 	case errors.Is(err, interrors.IErrDuplicate):
 		return ErrInvalid // TODO: cambia (dipende, può essere not valid o internal error)

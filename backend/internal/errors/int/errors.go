@@ -1,5 +1,7 @@
 package interrors
 
+import "errors"
+
 // - Internal Errors -
 
 type internalErr string
@@ -14,6 +16,7 @@ var (
 	IErrNoRowsAffected                = internalErr("i_no_rows_affected")
 	IErrConflict                      = internalErr("i_conflict")
 	IErrExpired                       = internalErr("i_expired")
+	IErrTimeout                       = internalErr("i_timeout")
 	IErrDuplicate                     = internalErr("i_duplicate")       // Duplicate (unique constraint)
 	IErrDuplicateEmail                = internalErr("i_duplicate_email") // Duplicate email
 	IErrDuplicateToken                = internalErr("i_duplicate_token") // Duplicate token
@@ -29,6 +32,6 @@ var (
 )
 
 func IsInternalErr(err error) bool {
-	_, ok := err.(internalErr)
-	return ok
+	var intErr internalErr
+	return errors.As(err, &intErr)
 }

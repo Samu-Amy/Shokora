@@ -1,5 +1,7 @@
 package domerrors
 
+import "errors"
+
 // - Domain Errors -
 
 type domainErr string
@@ -15,6 +17,7 @@ var (
 	ErrMaxRetriesExceeded = domainErr("max_retries") // Sending Email, Genereting Magic Link
 	ErrInternalError      = domainErr("internal_error")
 	ErrBadParam           = domainErr("bad_param")
+	ErrTimeout            = domainErr("timeout")
 
 	// Auth
 	ErrDuplicateEmail      = domainErr("duplicate_email")
@@ -31,6 +34,6 @@ var (
 
 // CAUTION: does not work with wrapping (fmt.Errorf("...%w...", err))
 func IsDomainErr(err error) bool {
-	_, ok := err.(domainErr)
-	return ok
+	var domErr domainErr
+	return errors.As(err, &domErr)
 }
