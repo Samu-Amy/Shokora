@@ -33,7 +33,7 @@ func (app *App) internalServerError(w http.ResponseWriter, r *http.Request, err 
 
 func (app *App) requestTimeoutError(w http.ResponseWriter, r *http.Request, err error) {
 	if err != nil {
-		app.logger.Warnf("request timeout error", "method", r.Method, "path", r.URL.Path, "error", err.Error())
+		app.logger.Warnw("request timeout error", "method", r.Method, "path", r.URL.Path, "error", err.Error())
 	}
 
 	writeJSONError(w, http.StatusGatewayTimeout, "failed to process request in time")
@@ -41,7 +41,7 @@ func (app *App) requestTimeoutError(w http.ResponseWriter, r *http.Request, err 
 
 func (app *App) conflictError(w http.ResponseWriter, r *http.Request, err error) {
 	if err != nil {
-		app.logger.Errorf("conflict error", "method", r.Method, "path", r.URL.Path, "error", err.Error())
+		app.logger.Errorw("conflict error", "method", r.Method, "path", r.URL.Path, "error", err.Error())
 	}
 
 	writeJSONError(w, http.StatusConflict, "conflict")
@@ -51,7 +51,7 @@ func (app *App) conflictError(w http.ResponseWriter, r *http.Request, err error)
 
 func (app *App) badRequestError(w http.ResponseWriter, r *http.Request, err error) {
 	if err != nil {
-		app.logger.Warnf("bad request error", "method", r.Method, "path", r.URL.Path, "error", err.Error())
+		app.logger.Warnw("bad request error", "method", r.Method, "path", r.URL.Path, "error", err.Error())
 	}
 
 	// Validator error
@@ -73,7 +73,7 @@ func (app *App) badRequestError(w http.ResponseWriter, r *http.Request, err erro
 
 func (app *App) notFoundError(w http.ResponseWriter, r *http.Request, err error) {
 	if err != nil {
-		app.logger.Warnf("not found error", "method", r.Method, "path", r.URL.Path, "error", err.Error())
+		app.logger.Warnw("not found error", "method", r.Method, "path", r.URL.Path, "error", err.Error())
 	}
 
 	writeJSONError(w, http.StatusNotFound, "not_found")
@@ -81,7 +81,7 @@ func (app *App) notFoundError(w http.ResponseWriter, r *http.Request, err error)
 
 func (app *App) unauthorizedError(w http.ResponseWriter, r *http.Request, err error) {
 	if err != nil {
-		app.logger.Warnf("unauthorized error", "method", r.Method, "path", r.URL.Path, "error", err.Error())
+		app.logger.Warnw("unauthorized error", "method", r.Method, "path", r.URL.Path, "error", err.Error())
 	}
 
 	// Domain (custom) error
@@ -96,7 +96,7 @@ func (app *App) unauthorizedError(w http.ResponseWriter, r *http.Request, err er
 
 func (app *App) forbiddenError(w http.ResponseWriter, r *http.Request, err error) {
 	if err != nil {
-		app.logger.Warnf("forbidden error", "method", r.Method, "path", r.URL.Path, "error", err.Error())
+		app.logger.Warnw("forbidden error", "method", r.Method, "path", r.URL.Path, "error", err.Error())
 	}
 
 	// Domain (custom) error
