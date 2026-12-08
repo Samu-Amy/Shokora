@@ -49,6 +49,8 @@ In this case:
 - "host=localhost port=<port> user=<user> password=<password> dbname=<db_name> sslmode=<ssl_mode>"
 
 
+Generazione openssl: "openssl rand -hex 32"
+
 
 https://devhints.io/docker-compose
 https://devhints.io/postgresql
