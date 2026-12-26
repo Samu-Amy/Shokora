@@ -26,16 +26,16 @@ func NewDefaultConfig() config.Config {
 	}
 
 	return config.Config{
-		Addr:        env.GetString("SERVER_PORT", ":8080"),
+		Addr:        env.GetSecret(environment, "SERVER_PORT", ":8080"),
 		Env:         environment,
-		FrontEndURL: env.GetString("FRONTEND_URL", "http://localhost:5173"),
+		FrontEndURL: env.GetSecret(environment, "FRONTEND_URL", "http://localhost:5173"),
 		AllowedOriginsURLs: env.LoadCORSOrigins([]string{
 			"http://localhost:5173",
 			"http://localhost:3000",
 		}),
 		Db: config.DbConfig{
 			// TODO: attivare modalità ssl (?)
-			Addr:         fmt.Sprintf("host=%s port=%s user=%s password=%s dbname=%s sslmode=disable", env.GetString("POSTGRES_HOST", "localhost"), env.GetString("POSTGRES_PORT", "5432"), env.GetString("POSTGRES_USER", ""), env.GetString("POSTGRES_PASSWORD", ""), env.GetString("POSTGRES_DB", "")),
+			Addr:         fmt.Sprintf("host=%s port=%s user=%s password=%s dbname=%s sslmode=disable", env.GetSecret(environment, "POSTGRES_HOST", "localhost"), env.GetSecret(environment, "POSTGRES_PORT", "5432"), env.GetSecret(environment, "POSTGRES_USER", ""), env.GetSecret(environment, "POSTGRES_PASSWORD", ""), env.GetSecret(environment, "POSTGRES_DB", "")),
 			MaxOpenConns: env.GetInt("DB_MAX_OPEN_CONNS", 30),
 			MaxIdleConns: env.GetInt("DB_MAX_IDLE_CONNS", 30),
 			MaxIdleTime:  env.GetString("DB_MAX_IDLE_TIME", "15m"),

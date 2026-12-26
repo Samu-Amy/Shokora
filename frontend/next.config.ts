@@ -4,7 +4,7 @@ const isDev = process.env.NODE_ENV === "development";
 
 const nextConfig: NextConfig = {
   // static export
-  output: "export",
+  output: "standalone", // TODO: ok?
 };
 
 // reverse proxy (only in dev or prod with node js)
