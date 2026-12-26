@@ -3,7 +3,7 @@ package api
 import (
 	"net/http"
 
-	"github.com/Samu-Amy/Shokora/internal/api/payloads"
+	"github.com/Samu-Amy/Shokora/internal/data/responses"
 )
 
 // ----- CREATE -----
@@ -68,7 +68,7 @@ func (app *App) getProductHandler(w http.ResponseWriter, r *http.Request) {
 	// 	return
 	// }
 
-	productRes := payloads.ProductRes{
+	productRes := responses.ProductRes{
 		Name: "Cappuccino",
 	}
 

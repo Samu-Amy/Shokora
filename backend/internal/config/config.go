@@ -3,7 +3,6 @@ package config
 import (
 	"time"
 
-	"github.com/Samu-Amy/Shokora/internal/api/ratelimiter"
 	"golang.org/x/oauth2"
 )
 
@@ -17,7 +16,7 @@ type Config struct {
 	Db                 DbConfig
 	Mail               MailConfig
 	Auth               AuthConfig
-	RateLimiter        ratelimiter.RateLimiterConfig
+	// RateLimiter        ratelimiter.RateLimiterConfig
 }
 
 // - Services -

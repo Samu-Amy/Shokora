@@ -1,7 +1,7 @@
 package main
 
 import (
-	"github.com/Samu-Amy/Shokora/internal/api/payloads"
+	"github.com/Samu-Amy/Shokora/internal/data/requests"
 	"github.com/Samu-Amy/Shokora/internal/store/user"
 )
 
@@ -370,29 +370,29 @@ var userTwoFactorAuth = []bool{
 
 // ----- FUNCTIONS -----
 
-func makeRegisterUserReq(firstName, lastName, birthday, email, password, passwordConfirmation string) payloads.RegisterUserReq {
-	return payloads.RegisterUserReq{
-		UserDataReq: payloads.UserDataReq{
+func makeRegisterUserReq(firstName, lastName, birthday, email, password, passwordConfirmation string) requests.RegisterUserReq {
+	return requests.RegisterUserReq{
+		UserDataReq: requests.UserDataReq{
 			FirstName: firstName,
 			LastName:  lastName,
 			Birthday:  birthday,
 		},
-		EmailFieldReq: payloads.EmailFieldReq{
+		EmailFieldReq: requests.EmailFieldReq{
 			Email: email,
 		},
-		DoublePasswordFieldReq: payloads.DoublePasswordFieldReq{
+		DoublePasswordFieldReq: requests.DoublePasswordFieldReq{
 			Password:             password,
 			PasswordConfirmation: passwordConfirmation,
 		},
 	}
 }
 
-func makeLoginUserReq(email, password string) payloads.LoginUserReq {
-	return payloads.LoginUserReq{
-		EmailFieldReq: payloads.EmailFieldReq{
+func makeLoginUserReq(email, password string) requests.LoginUserReq {
+	return requests.LoginUserReq{
+		EmailFieldReq: requests.EmailFieldReq{
 			Email: email,
 		},
-		PasswordFieldReq: payloads.PasswordFieldReq{
+		PasswordFieldReq: requests.PasswordFieldReq{
 			Password: password,
 		},
 	}

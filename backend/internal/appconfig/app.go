@@ -34,25 +34,24 @@ func NewDefaultConfig() config.Config {
 			"http://localhost:3000",
 		}),
 		Db: config.DbConfig{
-			// Addr: fmt.Sprintf("postgres://%s:%s@localhost:%s/%s?sslmode=%s", env.GetString("POSTGRES_USER", "user"), env.GetString("POSTGRES_PASSWORD", "password"), env.GetString("POSTGRES_DB", "db"), env.GetString("POSTGRES_PORT", "5432"), env.GetString("POSTGRES_SSL_MODE", "disable")),
 			// TODO: attivare modalità ssl (?)
-			Addr:         fmt.Sprintf("host=localhost port=%s user=%s password=%s dbname=%s sslmode=disable", env.GetString("POSTGRES_PORT", "5432"), env.GetString("POSTGRES_USER", ""), env.GetString("POSTGRES_PASSWORD", ""), env.GetString("POSTGRES_DB", "")),
-			MaxOpenConns: env.GetInt("DB_MAX_OPEN_CONNS", 30), // TODO: usare questi valori o lasciare quelli di base?
+			Addr:         fmt.Sprintf("host=%s port=%s user=%s password=%s dbname=%s sslmode=disable", env.GetString("POSTGRES_HOST", "localhost"), env.GetString("POSTGRES_PORT", "5432"), env.GetString("POSTGRES_USER", ""), env.GetString("POSTGRES_PASSWORD", ""), env.GetString("POSTGRES_DB", "")),
+			MaxOpenConns: env.GetInt("DB_MAX_OPEN_CONNS", 30),
 			MaxIdleConns: env.GetInt("DB_MAX_IDLE_CONNS", 30),
 			MaxIdleTime:  env.GetString("DB_MAX_IDLE_TIME", "15m"),
 		},
 		Mail: config.MailConfig{
 			Resend: config.ResendConfig{
-				ApiKey: env.GetString("RESEND_API_KEY", ""),
+				ApiKey: env.GetSecret(environment, "RESEND_API_KEY", ""),
 			},
-			FromEmail:    env.GetString("FROM_EMAIL", ""),
+			FromEmail:    env.GetSecret(environment, "FROM_EMAIL", ""),
 			IsSandboxEnv: env.GetBool("SANDBOX", false),
 		},
 		Auth: config.AuthConfig{
 			GoogleOAuthConfig: &oauth2.Config{
-				ClientID:     env.GetString("GOOGLE_CLIENT_ID", ""),
-				ClientSecret: env.GetString("GOOGLE_CLIENT_SECRET", ""),
-				RedirectURL:  env.GetString("GOOGLE_REDIRECT_URL", ""),
+				ClientID:     env.GetSecret(environment, "GOOGLE_CLIENT_ID", ""),
+				ClientSecret: env.GetSecret(environment, "GOOGLE_CLIENT_SECRET", ""),
+				RedirectURL:  env.GetSecret(environment, "GOOGLE_REDIRECT_URL", ""),
 				Scopes: []string{
 					"openid",
 					"email",
@@ -62,7 +61,7 @@ func NewDefaultConfig() config.Config {
 			},
 			PasswordHashingCost: 12, // bcrypt.DefaultCost = 10
 			Token: config.TokensConfig{
-				Secret:                    env.GetString("AUTH_TOKEN_SECRET", ""),
+				Secret:                    env.GetSecret(environment, "AUTH_TOKEN_SECRET", ""),
 				Audience:                  "shokora",
 				Issuer:                    "shokora",
 				ResetSessionTokenByteSize: 32,
@@ -82,7 +81,7 @@ func NewDefaultConfig() config.Config {
 				LongExp:     10 * time.Minute, // 10 min (email verification, password reset)
 				BaseExp:     5 * time.Minute,  // 5 min (2FA)
 			},
-			VerficationTokensSecret: env.GetString("VERIFICATION_TOKENS_SECRET", ""),
+			VerficationTokensSecret: env.GetSecret(environment, "VERIFICATION_TOKENS_SECRET", ""),
 		},
 		// RateLimiter: ratelimiter.RateLimiterConfig{
 		// 	RequestsPerTimeFrame: env.GetInt("RATE_LIMITER_REQUESTS_COUNT", 20), // TODO: fix (cambia)

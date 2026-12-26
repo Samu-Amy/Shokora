@@ -3,8 +3,9 @@ package api
 import (
 	"net/http"
 
-	"github.com/Samu-Amy/Shokora/internal/api/payloads"
 	"github.com/Samu-Amy/Shokora/internal/auth"
+	"github.com/Samu-Amy/Shokora/internal/data/requests"
+	"github.com/Samu-Amy/Shokora/internal/data/responses"
 	domerrors "github.com/Samu-Amy/Shokora/internal/errors/dom"
 	user_repo "github.com/Samu-Amy/Shokora/internal/store/user"
 	"github.com/go-chi/chi/v5"
@@ -20,7 +21,7 @@ func (app *App) registerUserHandler(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 
 	// Get payload data
-	var payload payloads.RegisterUserReq // TODO: nel FRONTEND chiedi solo giorno e mese (compleanno) e non anno (non data di nascita) - evita anche emoji ed altro (nonostante i controlli qua)
+	var payload requests.RegisterUserReq // TODO: nel FRONTEND chiedi solo giorno e mese (compleanno) e non anno (non data di nascita) - evita anche emoji ed altro (nonostante i controlli qua)
 
 	if err := readJSON(w, r, &payload); err != nil {
 		app.badRequestError(w, r, err)
@@ -65,7 +66,7 @@ func (app *App) loginUserHandler(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 
 	// Get payload data
-	var payload payloads.LoginUserReq
+	var payload requests.LoginUserReq
 
 	if err := readJSON(w, r, &payload); err != nil {
 		app.badRequestError(w, r, err)
@@ -118,7 +119,7 @@ func (app *App) googleCallbackHandler(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 
 	// Get payload data
-	var payload payloads.OAuthGoogleCallbackReq
+	var payload requests.OAuthGoogleCallbackReq
 
 	if err := readJSON(w, r, &payload); err != nil {
 		app.badRequestError(w, r, err)
@@ -186,7 +187,7 @@ func (app *App) getCurrentUser(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	userRes := payloads.ToUserRes(*user)
+	userRes := responses.ToUserRes(*user)
 
 	//* Return user
 	if err := app.jsonResponse(w, http.StatusOK, userRes); err != nil {
@@ -217,7 +218,7 @@ func (app *App) verifyEmailWithOtpHandler(w http.ResponseWriter, r *http.Request
 	ctx := r.Context()
 
 	// Get payload data
-	var payload payloads.OTPVerificationReq
+	var payload requests.OTPVerificationReq
 
 	if err := readJSON(w, r, &payload); err != nil {
 		app.badRequestError(w, r, err)
@@ -268,7 +269,7 @@ func (app *App) verifyPasswordResetWithOtpHandler(w http.ResponseWriter, r *http
 	ctx := r.Context()
 
 	// Get payload data
-	var payload payloads.OTPVerificationReq
+	var payload requests.OTPVerificationReq
 
 	if err := readJSON(w, r, &payload); err != nil {
 		app.badRequestError(w, r, err)
@@ -301,7 +302,7 @@ func (app *App) resetPasswordHandler(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 
 	// Get payload data
-	var payload payloads.ResetPasswordReq
+	var payload requests.ResetPasswordReq
 
 	if err := readJSON(w, r, &payload); err != nil {
 		app.badRequestError(w, r, err)
@@ -332,7 +333,7 @@ func (app *App) verifyTwoFactorAuthWithOtpHandler(w http.ResponseWriter, r *http
 	ctx := r.Context()
 
 	// Get payload data
-	var payload payloads.OTPVerificationReq
+	var payload requests.OTPVerificationReq
 
 	if err := readJSON(w, r, &payload); err != nil {
 		app.badRequestError(w, r, err)
@@ -374,7 +375,7 @@ func (app *App) resendEmailVerificationHandler(w http.ResponseWriter, r *http.Re
 	ctx := r.Context()
 
 	// Get payload data
-	var payload payloads.SendVerificationReq
+	var payload requests.SendVerificationReq
 
 	if err := readJSON(w, r, &payload); err != nil {
 		app.badRequestError(w, r, err)
@@ -404,7 +405,7 @@ func (app *App) sendPasswordResetHandler(w http.ResponseWriter, r *http.Request)
 	ctx := r.Context()
 
 	// Get payload data
-	var payload payloads.SendVerificationReq
+	var payload requests.SendVerificationReq
 
 	if err := readJSON(w, r, &payload); err != nil {
 		app.badRequestError(w, r, err)
@@ -434,7 +435,7 @@ func (app *App) resendTwoFactorAuthHandler(w http.ResponseWriter, r *http.Reques
 	ctx := r.Context()
 
 	// Get payload data
-	var payload payloads.SendVerificationReq
+	var payload requests.SendVerificationReq
 
 	if err := readJSON(w, r, &payload); err != nil {
 		app.badRequestError(w, r, err)

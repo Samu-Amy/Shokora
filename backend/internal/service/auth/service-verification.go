@@ -6,8 +6,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Samu-Amy/Shokora/internal/api/payloads"
 	"github.com/Samu-Amy/Shokora/internal/auth"
+	"github.com/Samu-Amy/Shokora/internal/data/requests"
+	dtos "github.com/Samu-Amy/Shokora/internal/data/types"
 	domerrors "github.com/Samu-Amy/Shokora/internal/errors/dom"
 	interrors "github.com/Samu-Amy/Shokora/internal/errors/int"
 	rstoken "github.com/Samu-Amy/Shokora/internal/store/reset-session-tokens"
@@ -48,7 +49,7 @@ func (service *AuthService) VerifyEmailWithMagicLink(ctx context.Context, plainT
 	return domerrors.ParseIntError(err)
 }
 
-func (service *AuthService) VerifyEmailWithOTP(ctx context.Context, payload *payloads.OTPVerificationReq) error {
+func (service *AuthService) VerifyEmailWithOTP(ctx context.Context, payload *requests.OTPVerificationReq) error {
 
 	err := service.txManager.WithTx(ctx, func(tx *sql.Tx) error {
 
@@ -134,7 +135,7 @@ func (service *AuthService) VerifyPasswordResetWithMagicLink(ctx context.Context
 	return resetSessionToken, nil
 }
 
-func (service *AuthService) VerifyPasswordResetWithOTP(ctx context.Context, payload *payloads.OTPVerificationReq) (string, error) {
+func (service *AuthService) VerifyPasswordResetWithOTP(ctx context.Context, payload *requests.OTPVerificationReq) (string, error) {
 
 	var resetSessionToken string
 
@@ -185,7 +186,7 @@ func (service *AuthService) VerifyPasswordResetWithOTP(ctx context.Context, payl
 }
 
 // - Reset -
-func (service *AuthService) ResetPassword(ctx context.Context, payload *payloads.ResetPasswordReq) error {
+func (service *AuthService) ResetPassword(ctx context.Context, payload *requests.ResetPasswordReq) error {
 
 	err := service.txManager.WithTx(ctx, func(tx *sql.Tx) error {
 
@@ -233,9 +234,9 @@ func (service *AuthService) ResetPassword(ctx context.Context, payload *payloads
 
 // ----- TWO FACTOR AUTH  -----
 
-func (service *AuthService) TwoFactorAuthWithOTP(ctx context.Context, payload *payloads.OTPVerificationReq) (*payloads.AuthTokensDto, error) {
+func (service *AuthService) TwoFactorAuthWithOTP(ctx context.Context, payload *requests.OTPVerificationReq) (*dtos.AuthTokensDto, error) {
 
-	var authTokensDto *payloads.AuthTokensDto
+	var authTokensDto *dtos.AuthTokensDto
 	var err error
 
 	err = service.txManager.WithTx(ctx, func(tx *sql.Tx) error {

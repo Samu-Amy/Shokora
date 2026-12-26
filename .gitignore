@@ -1,2 +1,5 @@
 .env
-.vscode
+.env.*
+!.env.template
+.vscode/*
+!.vscode/extensions.json

@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/Samu-Amy/Shokora/internal/api/payloads"
+	dtos "github.com/Samu-Amy/Shokora/internal/data/types"
 )
 
 const (
@@ -13,7 +13,7 @@ const (
 	RefreshTokenCookieName string = "refresh_token"
 )
 
-func (app *App) setAuthCookies(w http.ResponseWriter, authTokensDto payloads.AuthTokensDto) {
+func (app *App) setAuthCookies(w http.ResponseWriter, authTokensDto dtos.AuthTokensDto) {
 
 	accessCookie := NewSecureCookie(AccessTokenCookieName, authTokensDto.AccessToken, authTokensDto.AccessTokenExpiresAt)
 	refreshCookie := NewSecureCookie(RefreshTokenCookieName, authTokensDto.PlainRefreshToken, authTokensDto.RefreshTokenExpiresAt)

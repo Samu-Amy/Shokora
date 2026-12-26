@@ -1,4 +1,4 @@
-package payloads
+package requests
 
 import (
 	"reflect"
@@ -85,7 +85,7 @@ var commonPasswords = map[string]struct{}{
 	"654321654321":     {},
 	"passwordpass123":  {},
 	"passw0rdpass123":  {},
-	"P@ssword123456":   {},
+	"p@ssword123456":   {},
 }
 
 // - Utils -

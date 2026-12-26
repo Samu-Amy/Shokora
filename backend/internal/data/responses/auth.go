@@ -1,12 +1,8 @@
-package payloads
+package responses
 
 import (
-	"time"
-
 	"github.com/google/uuid"
 )
-
-// ----- REGISTER -----
 
 // The response sent to the frontend (with soft failure report)
 type RegisterUserRes struct {
@@ -16,17 +12,9 @@ type RegisterUserRes struct {
 	HasAuthError   bool       `json:"has_auth_error"`
 }
 
-// Create a new RegisterUserRes with the user data and intializing the other fields
-func NewRegisterUserRes(user *UserRes) *RegisterUserRes {
-	return &RegisterUserRes{
-		User:           *user,
-		VerificationId: nil,
-		IsEmailSent:    true,
-		HasAuthError:   false,
-	}
+type OAuthGoogleLoginRes struct {
+	Url string `json:"url"`
 }
-
-// ----- LOGIN -----
 
 // The response sent to the frontend
 type LoginUserRes struct {
@@ -39,27 +27,14 @@ type LoginUserRes struct {
 // User != nil && VerificationID != nil -> verification required (user must be verified)
 // User == nil && VerificationID != nil -> 2fa required
 
-type OAuthGoogleLoginRes struct {
-	Url string `json:"url"`
-}
+// - Utils -
 
-/*
-The data required to set cookies for auth.
-Should not be send this to frontend (is not serializable)
-*/
-type AuthTokensDto struct {
-	AccessToken           string    `json:"-"`
-	PlainRefreshToken     string    `json:"-"`
-	AccessTokenExpiresAt  time.Time `json:"-"`
-	RefreshTokenExpiresAt time.Time `json:"-"`
-}
-
-/*
-Contains AuthTokensDto plus data for the middleware
-*/
-type AuthTokensCheckDto struct {
-	// IsAccessTokenValid bool
-	UserId        int64
-	SessionId     int64
-	AuthTokensDto AuthTokensDto
+// Create a new RegisterUserRes with the user data and intializing the other fields
+func NewRegisterUserRes(user *UserRes) *RegisterUserRes {
+	return &RegisterUserRes{
+		User:           *user,
+		VerificationId: nil,
+		IsEmailSent:    true,
+		HasAuthError:   false,
+	}
 }

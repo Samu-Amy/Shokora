@@ -8,10 +8,10 @@ import (
 	"testing"
 
 	"github.com/Samu-Amy/Shokora/internal/api"
-	"github.com/Samu-Amy/Shokora/internal/api/payloads"
 	"github.com/Samu-Amy/Shokora/internal/appconfig"
 	"github.com/Samu-Amy/Shokora/internal/auth"
 	"github.com/Samu-Amy/Shokora/internal/config"
+	"github.com/Samu-Amy/Shokora/internal/data/requests"
 	"github.com/Samu-Amy/Shokora/internal/database"
 	"github.com/Samu-Amy/Shokora/internal/service"
 	"github.com/Samu-Amy/Shokora/internal/store"
@@ -96,7 +96,7 @@ func TestMain(m *testing.M) {
 	testStore = store.NewPostgresStorage(db)
 
 	// - Validator -
-	dataValidator = payloads.NewValidator()
+	dataValidator = requests.NewValidator()
 
 	// - Service -
 	authServiceConfig := appconfig.GetAuthServiceConfig(configs)

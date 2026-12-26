@@ -6,7 +6,7 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/Samu-Amy/Shokora/internal/api/payloads"
+	"github.com/Samu-Amy/Shokora/internal/data/requests"
 	domerrors "github.com/Samu-Amy/Shokora/internal/errors/dom"
 	interrors "github.com/Samu-Amy/Shokora/internal/errors/int"
 	"golang.org/x/crypto/bcrypt"
@@ -14,7 +14,7 @@ import (
 
 // - Update -
 
-func (service *AuthService) UpdatePassword(ctx context.Context, userId, sessionId int64, payload *payloads.UpdatePasswordReq) error {
+func (service *AuthService) UpdatePassword(ctx context.Context, userId, sessionId int64, payload *requests.UpdatePasswordReq) error {
 
 	err := service.txManager.WithTx(ctx, func(tx *sql.Tx) error {
 

@@ -5,8 +5,8 @@ import (
 	"runtime"
 
 	"github.com/Samu-Amy/Shokora/internal/api"
-	"github.com/Samu-Amy/Shokora/internal/api/payloads"
 	"github.com/Samu-Amy/Shokora/internal/appconfig"
+	"github.com/Samu-Amy/Shokora/internal/data/requests"
 	"github.com/Samu-Amy/Shokora/internal/database"
 	"github.com/Samu-Amy/Shokora/internal/service"
 	"github.com/Samu-Amy/Shokora/internal/store"
@@ -14,8 +14,6 @@ import (
 )
 
 // TODO: JWT in HTTP only cookies (no in local storage per evitare XSS) -> attenzione a CSRF (cross origin requests)
-
-// TODO: fai test con/senza redis (sia con dati in cache che non in cache) calcolando il tempo impiegato (?)
 
 // DB Connection string
 
@@ -53,7 +51,7 @@ func main() {
 	store := store.NewPostgresStorage(db)
 
 	// - Validator -
-	dataValidator := payloads.NewValidator()
+	dataValidator := requests.NewValidator()
 
 	// - Service -
 	authServiceConfig := appconfig.GetAuthServiceConfig(config)

@@ -7,12 +7,30 @@ import (
 	"strings"
 )
 
+func GetSecret(environment string, key string, devFallback string) string {
+	if environment == "env" {
+		return GetString(key, devFallback)
+	} else {
+		return MustGetString(key)
+	}
+}
+
 func GetString(key string, fallback string) string {
 	val, ok := os.LookupEnv(key)
 
 	if !ok {
 		log.Printf("Returning fallback for env var: %s\n\n", key)
 		return fallback
+	}
+
+	return val
+}
+
+func MustGetString(key string) string {
+	val, ok := os.LookupEnv(key)
+
+	if !ok || val == "" {
+		log.Fatalf("ambient variable missing %s", key) // Stop the program
 	}
 
 	return val

@@ -14,6 +14,8 @@ services:
     # TODO: rate limiter
     # TODO: per accedere alle foto su MinIO posso "esporre l'accesso" tramite nginx?
 
+  # TODO: aggiungere frontend next js (e cambiare nginx)
+
   backend:
     image: golang:1.25.4-alpine
     # ports:

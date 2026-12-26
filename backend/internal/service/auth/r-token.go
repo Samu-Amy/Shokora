@@ -6,8 +6,8 @@ import (
 	"errors"
 	"time"
 
-	"github.com/Samu-Amy/Shokora/internal/api/payloads"
 	"github.com/Samu-Amy/Shokora/internal/auth"
+	dtos "github.com/Samu-Amy/Shokora/internal/data/types"
 	interrors "github.com/Samu-Amy/Shokora/internal/errors/int"
 	rtoken "github.com/Samu-Amy/Shokora/internal/store/refresh-token"
 )
@@ -17,9 +17,9 @@ import (
 /*
 Create a new session and refresh token, return AuthTokensDto, sessionId and error
 */
-func (service *AuthService) createNewSessionAndRefreshToken(ctx context.Context, userId int64) (*payloads.AuthTokensCheckDto, error) {
+func (service *AuthService) createNewSessionAndRefreshToken(ctx context.Context, userId int64) (*dtos.AuthTokensCheckDto, error) {
 
-	var authTokensCheckDto = &payloads.AuthTokensCheckDto{
+	var authTokensCheckDto = &dtos.AuthTokensCheckDto{
 		UserId: userId,
 	}
 
@@ -61,10 +61,10 @@ Returns:
   - int64: userId
   - error: interrors (to be parsed into domerrors)
 */
-func (service *AuthService) rotateRefreshToken(ctx context.Context, oldHashedToken []byte) (*payloads.AuthTokensCheckDto, error) {
+func (service *AuthService) rotateRefreshToken(ctx context.Context, oldHashedToken []byte) (*dtos.AuthTokensCheckDto, error) {
 
 	// var authTokensCheckDto = &payloads.AuthTokensCheckDto{IsAccessTokenValid: false}
-	var authTokensCheckDto = &payloads.AuthTokensCheckDto{}
+	var authTokensCheckDto = &dtos.AuthTokensCheckDto{}
 	var sessionId int64
 	var userId int64
 

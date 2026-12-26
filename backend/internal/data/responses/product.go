@@ -1,4 +1,4 @@
-package payloads
+package responses
 
 // TODO: sistema (questa è solo di test)
 type ProductRes struct {

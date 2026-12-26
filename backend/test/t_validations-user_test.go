@@ -3,7 +3,7 @@ package main
 import (
 	"testing"
 
-	"github.com/Samu-Amy/Shokora/internal/api/payloads"
+	"github.com/Samu-Amy/Shokora/internal/data/requests"
 )
 
 // TODO: controlla dati errore (field e tag, magari fare una lista di struct con field(s) values and name e tag dell'errore)
@@ -12,7 +12,7 @@ import (
 func TestUserDataReqValidation(t *testing.T) {
 	t.Run("should pass validation", func(t *testing.T) {
 		for range validationTestsNum {
-			req := payloads.UserDataReq{
+			req := requests.UserDataReq{
 				FirstName: randomFrom(validFirstNames),
 				LastName:  randomFrom(validLastNames),
 				Birthday:  randomFrom(validBirthdays),
@@ -27,7 +27,7 @@ func TestUserDataReqValidation(t *testing.T) {
 	})
 
 	t.Run("should allow empty optional fields", func(t *testing.T) {
-		req := payloads.UserDataReq{
+		req := requests.UserDataReq{
 			FirstName: "Mario",
 			LastName:  "",
 			Birthday:  "",
@@ -45,7 +45,7 @@ func TestUserDataReqValidation(t *testing.T) {
 		logErr := false
 
 		for val, expectedTag := range notValidFirstNamesValidation {
-			req := payloads.UserDataReq{
+			req := requests.UserDataReq{
 				FirstName: val,
 				LastName:  randomFrom(validLastNames),
 				Birthday:  randomFrom(validBirthdays),
@@ -66,7 +66,7 @@ func TestUserDataReqValidation(t *testing.T) {
 		logErr := false
 
 		for val, expectedTag := range notValidLastNamesValidation {
-			req := payloads.UserDataReq{
+			req := requests.UserDataReq{
 				FirstName: randomFrom(validFirstNames),
 				LastName:  val,
 				Birthday:  randomFrom(validBirthdays),
@@ -88,7 +88,7 @@ func TestUserDataReqValidation(t *testing.T) {
 		logErr := false
 
 		for _, val := range notValidBirthdays {
-			req := payloads.UserDataReq{
+			req := requests.UserDataReq{
 				FirstName: randomFrom(validFirstNames),
 				LastName:  randomFrom(validLastNames),
 				Birthday:  val,
@@ -107,7 +107,7 @@ func TestUserDataReqValidation(t *testing.T) {
 	t.Run("should not pass validation for more than one field", func(t *testing.T) {
 		logErr := false
 
-		req := payloads.UserDataReq{
+		req := requests.UserDataReq{
 			FirstName: "-Jènt&",
 			LastName:  "ben#",
 			Birthday:  "124-08",
@@ -151,7 +151,7 @@ func TestUserDataReqValidation(t *testing.T) {
 func TestEmailFieldReqValidation(t *testing.T) {
 	t.Run("should pass validation", func(t *testing.T) {
 		for range validationTestsNum {
-			req := payloads.EmailFieldReq{
+			req := requests.EmailFieldReq{
 				Email: randomFrom(validEmails),
 			}
 
@@ -168,7 +168,7 @@ func TestEmailFieldReqValidation(t *testing.T) {
 		logErr := false
 
 		for val, expectedTag := range notValidEmailsValidation {
-			req := payloads.EmailFieldReq{
+			req := requests.EmailFieldReq{
 				Email: val,
 			}
 
@@ -188,7 +188,7 @@ func TestEmailFieldReqValidation(t *testing.T) {
 func TestPasswordFieldReqValidation(t *testing.T) {
 	t.Run("should pass validation", func(t *testing.T) {
 		for range validationTestsNum {
-			req := payloads.PasswordFieldReq{
+			req := requests.PasswordFieldReq{
 				Password: randomFrom(validPasswords),
 			}
 
@@ -205,7 +205,7 @@ func TestPasswordFieldReqValidation(t *testing.T) {
 		logErr := false
 
 		for val, expectedTag := range notValidPasswordsValidation {
-			req := payloads.PasswordFieldReq{
+			req := requests.PasswordFieldReq{
 				Password: val,
 			}
 
@@ -227,7 +227,7 @@ func TestDoublePasswordFieldReqValidation(t *testing.T) {
 		for range validationTestsNum {
 			passw := randomFrom(validPasswords)
 
-			req := payloads.DoublePasswordFieldReq{
+			req := requests.DoublePasswordFieldReq{
 				Password:             passw,
 				PasswordConfirmation: passw,
 			}
@@ -254,7 +254,7 @@ func TestDoublePasswordFieldReqValidation(t *testing.T) {
 				passw2 = randomFrom(validPasswords)
 			}
 
-			req := payloads.DoublePasswordFieldReq{
+			req := requests.DoublePasswordFieldReq{
 				Password:             passw1,
 				PasswordConfirmation: passw2,
 			}
@@ -274,7 +274,7 @@ func TestDoublePasswordFieldReqValidation(t *testing.T) {
 		logErr := false
 
 		for val, expectedTag := range notValidPasswordsValidation {
-			req := payloads.DoublePasswordFieldReq{
+			req := requests.DoublePasswordFieldReq{
 				Password:             val,
 				PasswordConfirmation: val,
 			}
@@ -295,7 +295,7 @@ func TestDoublePasswordFieldReqValidation(t *testing.T) {
 func TestUpdatePasswordReqValidation(t *testing.T) {
 	t.Run("should pass validation", func(t *testing.T) {
 		for range validationTestsNum {
-			req := payloads.UpdatePasswordReq{
+			req := requests.UpdatePasswordReq{
 				OldPassword:             randomFrom(validPasswords),
 				NewPassword:             randomFrom(validPasswords),
 				InvalidateOtherSessions: randomBool(),
@@ -318,7 +318,7 @@ func TestUpdatePasswordReqValidation(t *testing.T) {
 		for range validationTestsNum {
 			passw := randomFrom(validPasswords)
 
-			req := payloads.UpdatePasswordReq{
+			req := requests.UpdatePasswordReq{
 				OldPassword:             passw,
 				NewPassword:             passw,
 				InvalidateOtherSessions: randomBool(),
@@ -341,7 +341,7 @@ func TestUpdatePasswordReqValidation(t *testing.T) {
 
 		for val1, expectedTag1 := range notValidPasswordsValidation {
 			for val2, expectedTag2 := range notValidPasswordsValidation {
-				req := payloads.UpdatePasswordReq{
+				req := requests.UpdatePasswordReq{
 					OldPassword:             val1,
 					NewPassword:             val2,
 					InvalidateOtherSessions: randomBool(),

@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Samu-Amy/Shokora/internal/api/payloads"
 	"github.com/Samu-Amy/Shokora/internal/auth"
+	"github.com/Samu-Amy/Shokora/internal/data/responses"
 	domerrors "github.com/Samu-Amy/Shokora/internal/errors/dom"
 )
 
@@ -52,7 +52,7 @@ func TestRegisterUserRoute(t *testing.T) {
 
 			// - Check response -
 
-			var res APIResponse[payloads.RegisterUserRes]
+			var res APIResponse[responses.RegisterUserRes]
 
 			err := json.Unmarshal(w.Body.Bytes(), &res)
 			if err != nil {
@@ -185,7 +185,7 @@ func TestLoginUserRoute(t *testing.T) {
 
 			// - Check response -
 
-			var res APIResponse[payloads.LoginUserRes]
+			var res APIResponse[responses.LoginUserRes]
 
 			err := json.Unmarshal(w.Body.Bytes(), &res)
 			if err != nil {
@@ -348,7 +348,7 @@ func TestGoogleLoginRoute(t *testing.T) {
 
 		// Correct response and data
 		if w.Code == 201 {
-			var res APIResponse[payloads.OAuthGoogleLoginRes]
+			var res APIResponse[responses.OAuthGoogleLoginRes]
 
 			err := json.Unmarshal(w.Body.Bytes(), &res)
 			if err != nil {

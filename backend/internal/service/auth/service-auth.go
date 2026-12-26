@@ -7,8 +7,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Samu-Amy/Shokora/internal/api/payloads"
 	"github.com/Samu-Amy/Shokora/internal/auth"
+	"github.com/Samu-Amy/Shokora/internal/data/requests"
+	"github.com/Samu-Amy/Shokora/internal/data/responses"
+	dtos "github.com/Samu-Amy/Shokora/internal/data/types"
 	domerrors "github.com/Samu-Amy/Shokora/internal/errors/dom"
 	interrors "github.com/Samu-Amy/Shokora/internal/errors/int"
 	"github.com/Samu-Amy/Shokora/internal/store/user"
@@ -26,7 +28,7 @@ Returns:
   - *payloads.AuthTokensDto: auth tokens data required so set auth cookies
   - error: domerrors (safe to send to the frontend)
 */
-func (service *AuthService) RegisterUser(ctx context.Context, payload payloads.RegisterUserReq) (*payloads.RegisterUserRes, *payloads.AuthTokensDto, error) {
+func (service *AuthService) RegisterUser(ctx context.Context, payload requests.RegisterUserReq) (*responses.RegisterUserRes, *dtos.AuthTokensDto, error) {
 
 	// ----- USER -----
 	var birthday time.Time
@@ -66,7 +68,7 @@ func (service *AuthService) RegisterUser(ctx context.Context, payload payloads.R
 	}
 
 	// Create Response payload with UserRes built from user model
-	registerUserRes := payloads.NewRegisterUserRes(payloads.ToUserRes(*user))
+	registerUserRes := responses.NewRegisterUserRes(responses.ToUserRes(*user))
 
 	// ----- VERIFICATION -----
 
@@ -124,9 +126,9 @@ Returns:
   - *payloads.AuthTokensDto: auth tokens data required so set auth cookies
   - error: domerrors (safe to send to the frontend)
 */
-func (service *AuthService) LoginUser(ctx context.Context, payload payloads.LoginUserReq) (*payloads.LoginUserRes, *payloads.AuthTokensDto, error) {
+func (service *AuthService) LoginUser(ctx context.Context, payload requests.LoginUserReq) (*responses.LoginUserRes, *dtos.AuthTokensDto, error) {
 
-	var loginUserRes payloads.LoginUserRes
+	var loginUserRes responses.LoginUserRes
 	var verificationType auth.VerificationType
 	isVerificationRequired := false
 
@@ -157,7 +159,7 @@ func (service *AuthService) LoginUser(ctx context.Context, payload payloads.Logi
 	if !(isVerificationRequired && verificationType == auth.TwoFactorAuth) {
 
 		// Create Response payload with UserRes built from user model
-		loginUserRes.User = payloads.ToUserRes(*user)
+		loginUserRes.User = responses.ToUserRes(*user)
 	}
 
 	// ----- VERIFICATION -----
@@ -195,7 +197,7 @@ func (service *AuthService) LoginUser(ctx context.Context, payload payloads.Logi
 
 	// ----- AUTH TOKENS -----
 
-	var authTokensDto *payloads.AuthTokensDto
+	var authTokensDto *dtos.AuthTokensDto
 
 	// If no 2fa required
 	if !(isVerificationRequired && verificationType == auth.TwoFactorAuth) {
@@ -238,7 +240,7 @@ Return:
   - bool: isAccessTokenValid (if true -> auth without setting new cookies, else tokens are rotated -> set new cookies)
   - error: domerrors (safe to send to the frontend)
 */
-func (service *AuthService) HandleAuthTokensCheck(ctx context.Context, accessToken, plainRefreshToken string) (*payloads.AuthTokensCheckDto, bool /* isAccessTokenValid */, error) {
+func (service *AuthService) HandleAuthTokensCheck(ctx context.Context, accessToken, plainRefreshToken string) (*dtos.AuthTokensCheckDto, bool /* isAccessTokenValid */, error) {
 
 	isAccessTokenValid := false
 

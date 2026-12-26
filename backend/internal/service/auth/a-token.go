@@ -4,8 +4,8 @@ import (
 	"errors"
 	"time"
 
-	"github.com/Samu-Amy/Shokora/internal/api/payloads"
 	"github.com/Samu-Amy/Shokora/internal/auth"
+	dtos "github.com/Samu-Amy/Shokora/internal/data/types"
 	interrors "github.com/Samu-Amy/Shokora/internal/errors/int"
 	"github.com/golang-jwt/jwt/v5"
 )
@@ -15,9 +15,9 @@ Check the access token and return an *AuthTokensCheckDto if valid
 
 Returs error:
   - if error is interrors.IErrUnauthorized -> ! MUST RETURN early from auth check (the two tokens doesn't correspond -> something is wrong) !
-  - else is ok to coninue checking the refresh token
+  - else is ok to coninue checking the refresh token to update the access token
 */
-func (service *AuthService) checkAccessToken(accessToken string) (*payloads.AuthTokensCheckDto, error) {
+func (service *AuthService) checkAccessToken(accessToken string) (*dtos.AuthTokensCheckDto, error) {
 
 	// Validate and obtain claims
 	claims, err := service.jwtAuthenticator.ValidateJWTToken(accessToken)
@@ -46,7 +46,7 @@ func (service *AuthService) checkAccessToken(accessToken string) (*payloads.Auth
 	}
 
 	// Create payload with data
-	authTokensCheckDto := payloads.AuthTokensCheckDto{
+	authTokensCheckDto := dtos.AuthTokensCheckDto{
 		// IsAccessTokenValid: true,
 		UserId:    userId,
 		SessionId: sessionId,
@@ -56,7 +56,7 @@ func (service *AuthService) checkAccessToken(accessToken string) (*payloads.Auth
 }
 
 // Generate an Access Token (JWT) with expiration and add them to authTokensTdo
-func (service *AuthService) addJWTAccessToken(authTokensCheckDto *payloads.AuthTokensCheckDto) error {
+func (service *AuthService) addJWTAccessToken(authTokensCheckDto *dtos.AuthTokensCheckDto) error {
 
 	// Set expiration
 	timeNow := time.Now().UTC()

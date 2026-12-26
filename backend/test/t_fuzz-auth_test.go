@@ -9,8 +9,9 @@ import (
 	"time"
 
 	"github.com/Samu-Amy/Shokora/internal/api"
-	"github.com/Samu-Amy/Shokora/internal/api/payloads"
 	"github.com/Samu-Amy/Shokora/internal/auth"
+	"github.com/Samu-Amy/Shokora/internal/data/requests"
+	"github.com/Samu-Amy/Shokora/internal/data/responses"
 	authservice "github.com/Samu-Amy/Shokora/internal/service/auth"
 	"github.com/golang-jwt/jwt/v5"
 )
@@ -37,7 +38,7 @@ func FuzzRegisterUserRoute(f *testing.F) { // go test .\test\ -run=^$ -fuzz=Fuzz
 
 		// Correct response and data
 		if w.Code == 201 {
-			var res APIResponse[payloads.RegisterUserRes]
+			var res APIResponse[responses.RegisterUserRes]
 
 			err := json.Unmarshal(w.Body.Bytes(), &res)
 			if err != nil {
@@ -91,7 +92,7 @@ func FuzzLoginUserRoute(f *testing.F) { // go test .\test\ -run=^$ -fuzz=FuzzLog
 
 		if w.Code == 200 {
 
-			var res APIResponse[payloads.LoginUserRes]
+			var res APIResponse[responses.LoginUserRes]
 
 			err := json.Unmarshal(w.Body.Bytes(), &res)
 			if err != nil {
@@ -263,7 +264,7 @@ func FuzzGoogleCallbackRoute(f *testing.F) { // go test .\test\ -run=^$ -fuzz=Fu
 	f.Fuzz(func(t *testing.T, state, code string) {
 
 		// Make request
-		req := payloads.OAuthGoogleCallbackReq{
+		req := requests.OAuthGoogleCallbackReq{
 			State: state,
 			Code:  code,
 		}

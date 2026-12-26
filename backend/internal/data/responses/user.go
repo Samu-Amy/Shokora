@@ -1,4 +1,4 @@
-package payloads
+package responses
 
 import (
 	"time"
@@ -19,6 +19,8 @@ type UserRes struct {
 	CreatedAt   time.Time       `json:"created_at"`
 	UpdatedAt   time.Time       `json:"updated_at"`
 }
+
+// - Utils -
 
 func ToUserRes(user user.User) *UserRes {
 	return &UserRes{

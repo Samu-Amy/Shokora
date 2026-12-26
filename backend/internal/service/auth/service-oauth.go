@@ -5,8 +5,10 @@ import (
 	"database/sql"
 	"errors"
 
-	"github.com/Samu-Amy/Shokora/internal/api/payloads"
 	"github.com/Samu-Amy/Shokora/internal/auth"
+	"github.com/Samu-Amy/Shokora/internal/data/requests"
+	"github.com/Samu-Amy/Shokora/internal/data/responses"
+	dtos "github.com/Samu-Amy/Shokora/internal/data/types"
 	domerrors "github.com/Samu-Amy/Shokora/internal/errors/dom"
 	interrors "github.com/Samu-Amy/Shokora/internal/errors/int"
 	user_repo "github.com/Samu-Amy/Shokora/internal/store/user"
@@ -14,7 +16,7 @@ import (
 )
 
 // Generate URL
-func (service *AuthService) GenerateGoogleOAuthUrl(ctx context.Context) (*payloads.OAuthGoogleLoginRes, error) {
+func (service *AuthService) GenerateGoogleOAuthUrl(ctx context.Context) (*responses.OAuthGoogleLoginRes, error) {
 
 	// Generate state
 	state, err := auth.GenerateBase64Token(32)
@@ -31,7 +33,7 @@ func (service *AuthService) GenerateGoogleOAuthUrl(ctx context.Context) (*payloa
 	}
 
 	// Generate url
-	oAuthGoogleLoginRes := &payloads.OAuthGoogleLoginRes{
+	oAuthGoogleLoginRes := &responses.OAuthGoogleLoginRes{
 		Url: service.config.Auth.GoogleOAuthConfig.AuthCodeURL(state),
 	}
 
@@ -39,11 +41,11 @@ func (service *AuthService) GenerateGoogleOAuthUrl(ctx context.Context) (*payloa
 }
 
 // Check and Authenticate user
-func (service *AuthService) LoginUserWithGoogleOAuth(ctx context.Context, payload payloads.OAuthGoogleCallbackReq) (*payloads.LoginUserRes, *payloads.AuthTokensDto, error) {
+func (service *AuthService) LoginUserWithGoogleOAuth(ctx context.Context, payload requests.OAuthGoogleCallbackReq) (*responses.LoginUserRes, *dtos.AuthTokensDto, error) {
 
 	var user *user_repo.User
-	var loginUserRes payloads.LoginUserRes
-	var authTokensDto *payloads.AuthTokensDto
+	var loginUserRes responses.LoginUserRes
+	var authTokensDto *dtos.AuthTokensDto
 	var err error
 
 	err = service.txManager.WithTx(ctx, func(tx *sql.Tx) error {
@@ -202,7 +204,7 @@ func (service *AuthService) LoginUserWithGoogleOAuth(ctx context.Context, payloa
 		}
 	} else {
 		// Add user to payload (no 2FA required)
-		loginUserRes.User = payloads.ToUserRes(*user)
+		loginUserRes.User = responses.ToUserRes(*user)
 
 		// ----- AUTH TOKENS -----
 

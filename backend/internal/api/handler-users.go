@@ -3,7 +3,7 @@ package api
 import (
 	"net/http"
 
-	"github.com/Samu-Amy/Shokora/internal/api/payloads"
+	"github.com/Samu-Amy/Shokora/internal/data/requests"
 	domerrors "github.com/Samu-Amy/Shokora/internal/errors/dom"
 	user_repo "github.com/Samu-Amy/Shokora/internal/store/user"
 )
@@ -41,9 +41,8 @@ func (app *App) getUserHandler(w http.ResponseWriter, r *http.Request) {
 // - Update User data -
 
 func (app *App) updateUserHandler(w http.ResponseWriter, r *http.Request) {
-	// TODO: implementa (per modificare i dati dell'utente -
-	// TODO: attenzione a evitare modifica data di nascita per avere offerte più volte all'anno (magari durante la registrazione si sottolinea che non è modificabile) -
-	// TODO: modificabile solo per chi non la ha (non messa in registrazione o registrato con OAuth e per qualche motivo manca))
+	// TODO: implementa (per modificare i dati dell'utente)
+	// TODO: attenzione a evitare modifica data di nascita per avere offerte più volte all'anno (magari durante la registrazione si sottolinea che non è modificabile), modificabile solo per chi non la ha (non messa in registrazione o registrato con OAuth e per qualche motivo manca))
 
 	// TODO: ritornare statusCreated?
 }
@@ -61,7 +60,7 @@ func (app *App) updatePasswordHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Get payload data
-	var payload payloads.UpdatePasswordReq
+	var payload requests.UpdatePasswordReq
 
 	if err := readJSON(w, r, &payload); err != nil {
 		app.badRequestError(w, r, err)

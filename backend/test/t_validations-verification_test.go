@@ -3,7 +3,7 @@ package main
 import (
 	"testing"
 
-	"github.com/Samu-Amy/Shokora/internal/api/payloads"
+	"github.com/Samu-Amy/Shokora/internal/data/requests"
 	"github.com/google/uuid"
 )
 
@@ -13,7 +13,7 @@ import (
 func TestOAuthGoogleCallbackReqValidation(t *testing.T) {
 	t.Run("should pass validation", func(t *testing.T) {
 		for range validationTestsNum {
-			req := payloads.OAuthGoogleCallbackReq{
+			req := requests.OAuthGoogleCallbackReq{
 				State: randomFrom(validBase64RawUrl32BytesString),
 				Code:  randomFrom(validGoogleCodes),
 			}
@@ -31,7 +31,7 @@ func TestOAuthGoogleCallbackReqValidation(t *testing.T) {
 		logErr := false
 
 		for val, expectedTag := range notValidBase64RawUrl32BytesString {
-			req := payloads.OAuthGoogleCallbackReq{
+			req := requests.OAuthGoogleCallbackReq{
 				State: val,
 				Code:  randomFrom(validGoogleCodes),
 			}
@@ -51,7 +51,7 @@ func TestOAuthGoogleCallbackReqValidation(t *testing.T) {
 		logErr := false
 
 		for val, expectedTag := range notValidGoogleCodesValidation {
-			req := payloads.OAuthGoogleCallbackReq{
+			req := requests.OAuthGoogleCallbackReq{
 				State: randomFrom(validBase64RawUrl32BytesString),
 				Code:  val,
 			}
@@ -72,7 +72,7 @@ func TestOAuthGoogleCallbackReqValidation(t *testing.T) {
 		for val1, expectedTag1 := range notValidBase64RawUrl32BytesString {
 			for val2, expectedTag2 := range notValidGoogleCodesValidation {
 
-				req := payloads.OAuthGoogleCallbackReq{
+				req := requests.OAuthGoogleCallbackReq{
 					State: val1,
 					Code:  val2,
 				}
@@ -116,7 +116,7 @@ func TestOTPVerificationReqValidation(t *testing.T) {
 
 	t.Run("should pass validation", func(t *testing.T) {
 		for range validationTestsNum {
-			req := payloads.OTPVerificationReq{
+			req := requests.OTPVerificationReq{
 				VerificationId: validUUID,
 				OTP:            randomFrom(validOTPs),
 			}
@@ -134,7 +134,7 @@ func TestOTPVerificationReqValidation(t *testing.T) {
 		expectedTag := "required"
 		logErr := false
 
-		req := payloads.OTPVerificationReq{
+		req := requests.OTPVerificationReq{
 			VerificationId: uuid.Nil,
 			OTP:            randomFrom(validOTPs),
 		}
@@ -153,7 +153,7 @@ func TestOTPVerificationReqValidation(t *testing.T) {
 		logErr := false
 
 		for val, expectedTag := range notValidOTPsValidation {
-			req := payloads.OTPVerificationReq{
+			req := requests.OTPVerificationReq{
 				VerificationId: validUUID,
 				OTP:            val,
 			}
@@ -174,7 +174,7 @@ func TestOTPVerificationReqValidation(t *testing.T) {
 		logErr := false
 
 		for val, expectedTag := range notValidOTPsValidation {
-			req := payloads.OTPVerificationReq{
+			req := requests.OTPVerificationReq{
 				VerificationId: uuid.Nil,
 				OTP:            val,
 			}
@@ -213,9 +213,9 @@ func TestOTPVerificationReqValidation(t *testing.T) {
 func TestResetPasswordReqValidation(t *testing.T) {
 	t.Run("should pass validation", func(t *testing.T) {
 		for range validationTestsNum {
-			req := payloads.ResetPasswordReq{
+			req := requests.ResetPasswordReq{
 				PlainResetSessionToken: randomFrom(validBase64RawUrl32BytesString),
-				PasswordFieldReq: payloads.PasswordFieldReq{
+				PasswordFieldReq: requests.PasswordFieldReq{
 					Password: randomFrom(validPasswords),
 				},
 			}
@@ -234,9 +234,9 @@ func TestResetPasswordReqValidation(t *testing.T) {
 
 		for val, expectedTag := range notValidBase64RawUrl32BytesString {
 
-			req := payloads.ResetPasswordReq{
+			req := requests.ResetPasswordReq{
 				PlainResetSessionToken: val,
-				PasswordFieldReq: payloads.PasswordFieldReq{
+				PasswordFieldReq: requests.PasswordFieldReq{
 					Password: randomFrom(validPasswords),
 				},
 			}
@@ -257,9 +257,9 @@ func TestResetPasswordReqValidation(t *testing.T) {
 
 		for val, expectedTag := range notValidPasswordsValidation {
 
-			req := payloads.ResetPasswordReq{
+			req := requests.ResetPasswordReq{
 				PlainResetSessionToken: randomFrom(validBase64RawUrl32BytesString),
-				PasswordFieldReq: payloads.PasswordFieldReq{
+				PasswordFieldReq: requests.PasswordFieldReq{
 					Password: val,
 				},
 			}
@@ -280,9 +280,9 @@ func TestResetPasswordReqValidation(t *testing.T) {
 		for val1, expectedTag1 := range notValidBase64RawUrl32BytesString {
 			for val2, expectedTag2 := range notValidPasswordsValidation {
 
-				req := payloads.ResetPasswordReq{
+				req := requests.ResetPasswordReq{
 					PlainResetSessionToken: val1,
-					PasswordFieldReq: payloads.PasswordFieldReq{
+					PasswordFieldReq: requests.PasswordFieldReq{
 						Password: val2,
 					},
 				}
@@ -324,8 +324,8 @@ func TestResetPasswordReqValidation(t *testing.T) {
 func TestSendVerificationReqValidation(t *testing.T) {
 	t.Run("should pass validation", func(t *testing.T) {
 		for _, val := range validEmails {
-			req := payloads.SendVerificationReq{
-				EmailFieldReq: payloads.EmailFieldReq{
+			req := requests.SendVerificationReq{
+				EmailFieldReq: requests.EmailFieldReq{
 					Email: val,
 				},
 			}
@@ -343,8 +343,8 @@ func TestSendVerificationReqValidation(t *testing.T) {
 		logErr := false
 
 		for val, expectedTag := range notValidEmailsValidation {
-			req := payloads.SendVerificationReq{
-				EmailFieldReq: payloads.EmailFieldReq{
+			req := requests.SendVerificationReq{
+				EmailFieldReq: requests.EmailFieldReq{
 					Email: val,
 				},
 			}
